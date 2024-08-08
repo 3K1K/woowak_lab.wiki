@@ -1,12 +1,14 @@
 ```mermaid
 erDiagram
-    User ||--o{ Store : owns
-    User ||--o{ Order : places
-    User ||--o{ Review : writes
-    User ||--|| Cart : has
-    User ||--|| PaymentAccount : has
-    User ||--o{ PaymentTransaction : has
-    User }|--o{ Coupon : receives
+    Owner ||--o{ Store : owns
+    Owner ||--|| OwnerPaymentAccount : has
+
+    Customer ||--o{ Order : places
+    Customer ||--o{ Review : writes
+    Customer ||--|| Cart : has
+    Customer ||--|| CustomerPaymentAccount : has
+    Customer ||--o{ PaymentTransaction : has
+    Customer }|--o{ Coupon : receives
 
     Store ||--o{ Product : offers
     Store ||--o{ Order : receives
@@ -21,14 +23,21 @@ erDiagram
     Cart ||--o{ CartItem : contains
     CartItem ||--o{ CartItemOption : has
 
-    User {
+    Owner {
         int id PK
         string name
         string email
         string password
         string phone_number
-        enum user_type
         string account_number
+    }
+
+    Customer {
+        int id PK
+        string name
+        string email
+        string password
+        string phone_number
     }
 
     Store {
@@ -63,7 +72,7 @@ erDiagram
 
     Order {
         int id PK
-        int user_id FK
+        int customer_id FK
         int store_id FK
         enum status
         decimal total_amount
@@ -87,7 +96,7 @@ erDiagram
     Review {
         int id PK
         int order_id FK
-        int user_id FK
+        int customer_id FK
         int store_id FK
         string content
         int rating
@@ -96,7 +105,7 @@ erDiagram
 
     Cart {
         int id PK
-        int user_id FK
+        int customer_id FK
         int store_id FK
     }
 
@@ -113,16 +122,22 @@ erDiagram
         int product_option_id FK
     }
 
-    PaymentAccount {
+    OwnerPaymentAccount {
         int id PK
-        int user_id FK
+        int owner_id FK
+        decimal balance
+    }
+
+    CustomerPaymentAccount {
+        int id PK
+        int customer_id FK
         decimal balance
         decimal daily_charge_limit
     }
 
     PaymentTransaction {
         int id PK
-        int user_id FK
+        int customer_id FK
         decimal amount
         enum type
         datetime created_at
@@ -136,7 +151,7 @@ erDiagram
 
     UserCoupon {
         int id PK
-        int user_id FK
+        int customer_id FK
         int coupon_id FK
         boolean is_used
         datetime received_at
