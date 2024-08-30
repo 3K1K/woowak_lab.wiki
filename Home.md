@@ -1,1 +1,1 @@
-Welcome to the Team1-3K1K wiki!
+![image](https://github.com/user-attachments/assets/8fedd31e-ac44-4cfb-8be8-ae59c211bc57)
